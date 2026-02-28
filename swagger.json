@@ -1,0 +1,607 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "KomikIndo API",
+        "version": "1.0.0",
+        "description": "API Wrapper untuk KomikIndo - Baca Komik Manga, Manhwa & Manhua Bahasa Indonesia. Menggunakan internal API dari [komikindo.ch](https://komikindo.ch).\n\n**Base API:** `https://komikindo.ch/wp-json/apk/v2`\n\n**CDN Images:** `komikindo.ch` | `imageainewgeneration.lol` | `himmga.lat` | `gaimgame.pics`",
+        "contact": {
+            "name": "KomikIndo API"
+        }
+    },
+    "servers": [
+        {
+            "url": "/",
+            "description": "Local Server"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Komik",
+            "description": "Main Endpoints - Browse, Search, Detail"
+        },
+        {
+            "name": "Chapter",
+            "description": "Chapter List & Reading"
+        }
+    ],
+    "paths": {
+        "/komik/latest": {
+            "get": {
+                "tags": [
+                    "Komik"
+                ],
+                "summary": "Get Latest Comics",
+                "description": "Mendapatkan daftar komik terbaru berdasarkan update terakhir.",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        },
+                        "description": "Nomor halaman"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LatestResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/komik/popular": {
+            "get": {
+                "tags": [
+                    "Komik"
+                ],
+                "summary": "Get Popular Comics",
+                "description": "Mendapatkan daftar komik terpopuler sepanjang waktu.",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        },
+                        "description": "Nomor halaman"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PopularResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/komik/search": {
+            "get": {
+                "tags": [
+                    "Komik"
+                ],
+                "summary": "Search Comics",
+                "description": "Mencari komik berdasarkan judul.",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Kata kunci pencarian",
+                        "example": "nano machine"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request - Missing query",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/komik/detail/{id}": {
+            "get": {
+                "tags": [
+                    "Komik"
+                ],
+                "summary": "Get Comic Detail",
+                "description": "Mendapatkan detail lengkap sebuah komik beserta daftar chapter.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Manga post ID",
+                        "example": "106403"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DetailResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/chapter/{id}": {
+            "get": {
+                "tags": [
+                    "Chapter"
+                ],
+                "summary": "Get Chapter Images",
+                "description": "Mendapatkan gambar-gambar chapter untuk dibaca. Mengembalikan array URL gambar dari beberapa CDN.",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Chapter post ID",
+                        "example": "404057"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ChapterResponse"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ErrorResponse": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "error": {
+                        "type": "string",
+                        "example": "Something went wrong"
+                    }
+                }
+            },
+            "LatestComicItem": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "example": "This is the Law"
+                    },
+                    "url": {
+                        "type": "string",
+                        "example": "https://kmkindo.click/?page=manga&id=106403"
+                    },
+                    "img": {
+                        "type": "string",
+                        "example": "https://komikindo.ch/wp-content/uploads/2021/05/Komik-This-is-the-Law-220x319.jpeg"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "Manga",
+                            "Manhwa",
+                            "Manhua"
+                        ],
+                        "example": "Manhwa"
+                    },
+                    "views": {
+                        "type": "string",
+                        "example": "1.5 jt"
+                    },
+                    "score": {
+                        "type": "string",
+                        "example": "7"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "Ongoing",
+                            "Completed"
+                        ],
+                        "example": "Ongoing"
+                    },
+                    "colorized": {
+                        "type": "string",
+                        "example": "1"
+                    },
+                    "data": {
+                        "type": "object",
+                        "properties": {
+                            "url": {
+                                "type": "string"
+                            },
+                            "chapter": {
+                                "type": "string",
+                                "example": "172"
+                            },
+                            "time": {
+                                "type": "string",
+                                "example": "1 jam lalu"
+                            }
+                        }
+                    }
+                }
+            },
+            "LatestResponse": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "page": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LatestComicItem"
+                        }
+                    }
+                }
+            },
+            "PopularComicItem": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "example": "Solo Leveling"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "img": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "Manga",
+                            "Manhwa",
+                            "Manhua"
+                        ]
+                    },
+                    "data": {
+                        "type": "object",
+                        "properties": {
+                            "url": {
+                                "type": "string"
+                            },
+                            "chapter": {
+                                "type": "string",
+                                "example": "179 End"
+                            },
+                            "time": {
+                                "type": "string",
+                                "example": "4 tahun lalu"
+                            }
+                        }
+                    }
+                }
+            },
+            "PopularResponse": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "page": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PopularComicItem"
+                        }
+                    }
+                }
+            },
+            "SearchComicItem": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "example": "Nano Machine"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "img": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "score": {
+                        "type": "string",
+                        "example": "8.54"
+                    },
+                    "genre": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "example": [
+                            "Action",
+                            "Adventure",
+                            "Fantasy"
+                        ]
+                    },
+                    "chapter": {
+                        "type": "string",
+                        "example": "301"
+                    }
+                }
+            },
+            "SearchResponse": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "query": {
+                        "type": "string",
+                        "example": "nano machine"
+                    },
+                    "results": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SearchComicItem"
+                        }
+                    }
+                }
+            },
+            "ChapterItem": {
+                "type": "object",
+                "properties": {
+                    "chapter": {
+                        "type": "string",
+                        "example": "172"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "download": {
+                        "type": "string"
+                    }
+                }
+            },
+            "GenreItem": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Action"
+                    },
+                    "link": {
+                        "type": "string"
+                    }
+                }
+            },
+            "MangaDetail": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "example": "This is the Law"
+                    },
+                    "cover": {
+                        "type": "string"
+                    },
+                    "img": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "author": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "link": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "released": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "score": {
+                        "type": "string"
+                    },
+                    "genre": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/GenreItem"
+                        }
+                    },
+                    "synopsis": {
+                        "type": "string"
+                    },
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ChapterItem"
+                        }
+                    }
+                }
+            },
+            "DetailResponse": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/MangaDetail"
+                    }
+                }
+            },
+            "ChapterData": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "example": "This is the Law Chapter 172"
+                    },
+                    "chapter": {
+                        "type": "string",
+                        "example": "172"
+                    },
+                    "prev": {
+                        "type": "string",
+                        "description": "URL to previous chapter"
+                    },
+                    "thumb": {
+                        "type": "string",
+                        "description": "Chapter thumbnail"
+                    },
+                    "link": {
+                        "type": "string",
+                        "description": "Web URL of this chapter"
+                    },
+                    "image": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Array of image URLs from multiple CDNs"
+                    }
+                }
+            },
+            "ChapterResponse": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "data": {
+                        "$ref": "#/components/schemas/ChapterData"
+                    }
+                }
+            }
+        }
+    }
+}
