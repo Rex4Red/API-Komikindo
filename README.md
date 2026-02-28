@@ -1,3 +1,13 @@
+---
+title: KomikIndo API
+emoji: 📚
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+pinned: false
+app_port: 7860
+---
+
 # KomikIndo API
 
 API Wrapper untuk KomikIndo - Baca Komik Manga, Manhwa & Manhua Bahasa Indonesia.
@@ -16,5 +26,3 @@ API Wrapper untuk KomikIndo - Baca Komik Manga, Manhwa & Manhua Bahasa Indonesia
 npm install
 npm run dev
 ```
-
-Server berjalan di `http://localhost:3006`

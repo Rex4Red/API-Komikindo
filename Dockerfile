@@ -9,6 +9,8 @@ COPY server.js .
 COPY swagger.json .
 COPY komikindo-api.js .
 
-EXPOSE 3006
+EXPOSE 7860
+
+ENV PORT=7860
 
 CMD ["node", "server.js"]
